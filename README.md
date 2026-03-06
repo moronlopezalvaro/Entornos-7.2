@@ -18,5 +18,24 @@ Usuario --- CU2
 ```
 
 ## Ejercicio 2: Gestión de Tienda Online
+```mermaid
+graph LR
+%%actores
+Cliente((Cliente))
+Administrador((Administrador))
+
+%%funcionalidades
+subgraph "Gestión de tienda online"
+  CU1([Comprar producto])
+  CU2([Gestionar Stock])
+  CU3([Aplicar Cupón Descuento])
+%%caso de uso especial
+  CU2 -.->|&lt;&lt;extend&gt;&gt;| CU1
+end
+
+%%relaciones
+Cliente --- CU1
+Administrador --- CU3
+```
 
 ## Ejercicio 3: Complejo - Plataforma de Streaming (Estilo Netflix)
