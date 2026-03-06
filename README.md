@@ -39,3 +39,28 @@ Administrador --- CU3
 ```
 
 ## Ejercicio 3: Complejo - Plataforma de Streaming (Estilo Netflix)
+```mermaid
+graph LR
+%%actores
+Espectador((Espectador))
+Editor_de_Contenido((Editor de Contenido))
+Pasarela_de_Pagos((Pasarela de Pagos))
+
+%%funcionalidades
+subgraph "Plataforma de streaming"
+  CU1([Reproducir Película])
+  CU2([Validar Suscripción])
+  CU3([Activar Subtítulos])
+  CU4([Subir Nuevo Video])
+  CU5([Renovar Suscripción])
+%%casos de uso especial
+  CU1 -.->|&lt;&lt;include&gt;&gt;| CU2
+  CU3 -.->|&lt;&lt;extend&gt;&gt;| CU1
+end
+
+%%relaciones
+Espectador --- CU1
+Espectador --- CU5
+Editor_de_Contenido --- CU4
+Pasarela_de_Pagos ---  CU5 
+```
